@@ -1,6 +1,7 @@
-flask==3.1.2
-flask-cors==6.0.1
-requests==2.32.5
-pillow==12.0.0
-mss==10.1.0
-pyautogui==0.9.54
+Flask==2.3.3  # Flask веб-сервер
+Flask-CORS==4.0.0  # CORS поддержка
+requests==2.31.0  # HTTP запросы
+Pillow==10.0.0  # Работа с изображениями
+mss==9.0.1  # Скриншоты
+pyautogui==0.9.53  # Клики мыши
+python-dotenv==1.0.0  # Переменные окружения
