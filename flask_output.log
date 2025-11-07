@@ -1,0 +1,36 @@
+Xlib.xauth: warning, no xauthority details available
+Xlib.xauth: warning, no xauthority details available
+Starting Flask server...
+ * Serving Flask app 'app'
+ * Debug mode: off
+2025-11-07 11:45:14,430 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-11-07 11:45:14,430 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-11-07 11:45:21,060 - werkzeug - INFO - 127.0.0.1 - - [07/Nov/2025 11:45:21] "GET /api/status HTTP/1.1" 200 -
+2025-11-07 11:45:26,576 - werkzeug - INFO - 127.0.0.1 - - [07/Nov/2025 11:45:26] "GET /api/screenshot HTTP/1.1" 200 -
+2025-11-07 11:45:39,529 - werkzeug - INFO - 127.0.0.1 - - [07/Nov/2025 11:45:39] "GET /api/logs HTTP/1.1" 200 -
+2025-11-07 11:46:05,013 - werkzeug - INFO - 127.0.0.1 - - [07/Nov/2025 11:46:05] "GET / HTTP/1.1" 200 -
+2025-11-07 11:46:28,768 - werkzeug - INFO - 127.0.0.1 - - [07/Nov/2025 11:46:28] "GET /api/status HTTP/1.1" 200 -
+2025-11-07 11:46:28,835 - werkzeug - INFO - 127.0.0.1 - - [07/Nov/2025 11:46:28] "GET /api/screenshot HTTP/1.1" 200 -
+2025-11-07 11:46:28,838 - werkzeug - INFO - 127.0.0.1 - - [07/Nov/2025 11:46:28] "GET /api/logs HTTP/1.1" 200 -
+2025-11-07 11:46:28,842 - urllib3.connectionpool - DEBUG - Starting new HTTPS connection (1): api.tacticusgame.com:443
+2025-11-07 11:46:29,199 - urllib3.connectionpool - DEBUG - https://api.tacticusgame.com:443 "GET /players/me/characters HTTP/1.1" 403 None
+2025-11-07 11:46:29,199 - app - ERROR - [api_error] {'endpoint': '/players/me/characters', 'error': '403 Client Error:  for url: https://api.tacticusgame.com/players/me/characters'}
+2025-11-07 11:46:31,200 - urllib3.connectionpool - DEBUG - Starting new HTTPS connection (1): api.tacticusgame.com:443
+2025-11-07 11:46:31,580 - urllib3.connectionpool - DEBUG - https://api.tacticusgame.com:443 "GET /players/me/characters HTTP/1.1" 403 None
+2025-11-07 11:46:31,582 - app - ERROR - [api_error] {'endpoint': '/players/me/characters', 'error': '403 Client Error:  for url: https://api.tacticusgame.com/players/me/characters'}
+2025-11-07 11:46:33,583 - urllib3.connectionpool - DEBUG - Starting new HTTPS connection (1): api.tacticusgame.com:443
+2025-11-07 11:46:33,937 - urllib3.connectionpool - DEBUG - https://api.tacticusgame.com:443 "GET /players/me/characters HTTP/1.1" 403 None
+2025-11-07 11:46:33,939 - app - ERROR - [api_error] {'endpoint': '/players/me/characters', 'error': '403 Client Error:  for url: https://api.tacticusgame.com/players/me/characters'}
+2025-11-07 11:46:33,941 - urllib3.connectionpool - DEBUG - Starting new HTTPS connection (1): api.tacticusgame.com:443
+2025-11-07 11:46:34,246 - urllib3.connectionpool - DEBUG - https://api.tacticusgame.com:443 "GET /missions HTTP/1.1" 500 None
+2025-11-07 11:46:34,246 - app - ERROR - [api_error] {'endpoint': '/missions', 'error': '500 Server Error:  for url: https://api.tacticusgame.com/missions'}
+2025-11-07 11:46:36,247 - urllib3.connectionpool - DEBUG - Starting new HTTPS connection (1): api.tacticusgame.com:443
+2025-11-07 11:46:36,521 - urllib3.connectionpool - DEBUG - https://api.tacticusgame.com:443 "GET /missions HTTP/1.1" 500 None
+2025-11-07 11:46:36,523 - app - ERROR - [api_error] {'endpoint': '/missions', 'error': '500 Server Error:  for url: https://api.tacticusgame.com/missions'}
+2025-11-07 11:46:38,524 - urllib3.connectionpool - DEBUG - Starting new HTTPS connection (1): api.tacticusgame.com:443
+2025-11-07 11:46:38,829 - urllib3.connectionpool - DEBUG - https://api.tacticusgame.com:443 "GET /missions HTTP/1.1" 500 None
+2025-11-07 11:46:38,831 - app - ERROR - [api_error] {'endpoint': '/missions', 'error': '500 Server Error:  for url: https://api.tacticusgame.com/missions'}
+2025-11-07 11:46:38,833 - werkzeug - INFO - 127.0.0.1 - - [07/Nov/2025 11:46:38] "[31m[1mPOST /api/set-api-token HTTP/1.1[0m" 401 -
+2025-11-07 11:46:38,835 - werkzeug - INFO - 127.0.0.1 - - [07/Nov/2025 11:46:38] "GET / HTTP/1.1" 200 -
+2025-11-07 11:47:10,169 - werkzeug - INFO - 127.0.0.1 - - [07/Nov/2025 11:47:10] "GET /api/status HTTP/1.1" 200 -
