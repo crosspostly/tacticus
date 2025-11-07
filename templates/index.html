@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tacticus Smart Automation</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container { max-width: 1400px; margin: 0 auto; }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .tab-btn {
+            padding: 12px 20px;
+            background: #333;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            color: #fff;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .tab-btn:hover {
+            background: #444;
+        }
+        
+        .tab-btn.active {
+            background: #667eea;
+            box-shadow: 0 5px 15px rgba(102,126,234,0.4);
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .panel {
+            background: #222;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #444;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+        }
+        
+        h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+        
+        h3 {
+            color: #aaa;
+            margin: 15px 0 10px 0;
+            font-size: 16px;
+        }
+        
+        input, textarea, select {
+            background: #333;
+            color: #fff;
+            border: 1px solid #555;
+            padding: 10px;
+            border-radius: 5px;
+            width: 100%;
+            margin: 10px 0;
+            font-size: 14px;
+            font-family: monospace;
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 10px rgba(102,126,234,0.2);
+        }
+        
+        button {
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            width: 100%;
+            margin: 10px 0;
+            font-size: 14px;
+        }
+        
+        .btn-primary {
+            background: #4CAF50;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76,175,80,0.3);
+        }
+        
+        .btn-danger {
+            background: #f44336;
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background: #da190b;
+        }
+        
+        .btn-info {
+            background: #2196F3;
+            color: white;
+        }
+        
+        .btn-info:hover {
+            background: #0b7dda;
+        }
+        
+        .status-box {
+            padding: 15px;
+            background: #1a1a1a;
+            border-radius: 5px;
+            border-left: 4px solid #f44336;
+            margin: 10px 0;
+        }
+        
+        .status-box.active {
+            border-left-color: #4CAF50;
+        }
+        
+        .status-box.warning {
+            border-left-color: #ff9800;
+        }
+        
+        .status-text {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .status-info {
+            font-size: 12px;
+            color: #aaa;
+        }
+        
+        img {
+            width: 100%;
+            border-radius: 10px;
+            margin: 10px 0;
+            border: 2px solid #667eea;
+        }
+        
+        .char-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 10px;
+            margin: 10px 0;
+        }
+        
+        .char-card {
+            padding: 10px;
+            background: #333;
+            border: 2px solid #555;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .char-card:hover {
+            border-color: #667eea;
+            background: #3a3a3a;
+            transform: translateY(-2px);
+        }
+        
+        .char-card.selected {
+            background: #667eea;
+            border-color: #667eea;
+        }
+        
+        .char-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .char-info {
+            font-size: 11px;
+            color: #aaa;
+        }
+        
+        .log-list {
+            max-height: 400px;
+            overflow-y: auto;
+            background: #1a1a1a;
+            border-radius: 5px;
+            padding: 10px;
+            margin: 10px 0;
+        }
+        
+        .log-item {
+            padding: 8px;
+            margin: 5px 0;
+            background: #2a2a2a;
+            border-radius: 3px;
+            border-left: 3px solid #555;
+            font-size: 12px;
+            font-family: monospace;
+        }
+        
+        .log-item.INFO { border-left-color: #2196F3; }
+        .log-item.WARNING { border-left-color: #ff9800; }
+        .log-item.ERROR { border-left-color: #f44336; }
+        .log-item.DEBUG { border-left-color: #9c27b0; }
+        
+        .label {
+            font-size: 12px;
+            color: #aaa;
+            margin-top: 5px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 15px 0;
+        }
+        
+        .stat-box {
+            background: #2a2a2a;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #444;
+        }
+        
+        .stat-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #667eea;
+            margin: 10px 0;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: #aaa;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎮 Tacticus Smart Automation</h1>
+            <p>Автоматизация рутинных миссий с локальным ИИ</p>
+        </div>
+        
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('setup')">🔑 Настройка</button>
+            <button class="tab-btn" onclick="switchTab('monitor')">📊 Мониторинг</button>
+            <button class="tab-btn" onclick="switchTab('goals')">🎯 Цели</button>
+            <button class="tab-btn" onclick="switchTab('logs')">📋 Логи</button>
+        </div>
+        
+        <!-- ==================== ВКЛАДКА 1: НАСТРОЙКА ==================== -->
+        <div id="setup" class="tab-content active">
+            <div class="panel">
+                <h2>🔑 Tacticus API Токен</h2>
+                <p class="label">Получить: Tacticus Settings → Advanced → API → Generate Token</p>
+                
+                <input type="password" id="api-token" placeholder="Вставьте ваш API токен">
+                <button class="btn-primary" onclick="setApiToken()">✓ Сохранить токен</button>
+                
+                <div id="api-status" class="status-box warning" style="margin-top: 15px;">
+                    <div class="status-text">⚠️ Токен не установлен</div>
+                    <div class="status-info">Персонажи: <span id="char-count">0</span> | Миссии: <span id="mission-count">0</span></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ==================== ВКЛАДКА 2: МОНИТОРИНГ ==================== -->
+        <div id="monitor" class="tab-content">
+            <div class="grid">
+                <div class="panel">
+                    <h2>📸 Текущий экран</h2>
+                    <img id="screenshot" src="" alt="Загрузка...">
+                    <button class="btn-info" onclick="updateScreenshot()">🔄 Обновить</button>
+                </div>
+                
+                <div class="panel">
+                    <h2>📊 Статус</h2>
+                    
+                    <div id="auto-status" class="status-box">
+                        <div class="status-text">🔴 Остановлено</div>
+                        <div class="status-info" id="auto-info">Нет активной автоматизации</div>
+                    </div>
+                    
+                    <button class="btn-primary" onclick="startAuto()" style="margin-top: 15px;">▶️ Запустить</button>
+                    <button class="btn-danger" onclick="stopAuto()">⏹️ Остановить</button>
+                    
+                    <h3>Энергия</h3>
+                    <div id="energy-status" class="status-info" style="padding: 10px; background: #2a2a2a; border-radius: 5px;">
+                        Энергия: <span id="energy">0</span> / <span id="max-energy">50</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ==================== ВКЛАДКА 3: ЦЕЛИ ==================== -->
+        <div id="goals" class="tab-content">
+            <div class="panel">
+                <h2>🎯 Выберите цель автоматизации</h2>
+                
+                <div style="margin: 15px 0;">
+                    <label><strong>Тип цели:</strong></label>
+                    <select id="goal-type" onchange="updateGoalUI()">
+                        <option value="farm-shards">💎 Фарм шардов (повысить ранг)</option>
+                        <option value="daily-mission">📅 Daily Mission (ежедневные задачи)</option>
+                        <option value="campaign">⚔️ Campaign (любые миссии)</option>
+                    </select>
+                </div>
+                
+                <div style="margin: 15px 0;">
+                    <label><strong>Выберите персонажа:</strong></label>
+                    <div id="char-list" class="char-list"></div>
+                </div>
+                
+                <div id="extra-options" style="margin: 15px 0;"></div>
+                
+                <button class="btn-primary" onclick="setGoal()" style="margin-top: 20px;">✓ Установить цель</button>
+                
+                <div class="label" style="margin-top: 15px;">
+                    ℹ️ Выбранная цель автоматически покажет рекомендации в поле выше
+                </div>
+            </div>
+        </div>
+        
+        <!-- ==================== ВКЛАДКА 4: ЛОГИ ==================== -->
+        <div id="logs" class="tab-content">
+            <div class="panel">
+                <h2>📋 Журнал событий</h2>
+                
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-label">Миссий выполнено</div>
+                        <div class="stat-value" id="stat-missions">0</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Шардов собрано</div>
+                        <div class="stat-value" id="stat-shards">0</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Энергии использовано</div>
+                        <div class="stat-value" id="stat-energy">0</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Ошибок</div>
+                        <div class="stat-value" id="stat-errors">0</div>
+                    </div>
+                </div>
+                
+                <div style="margin: 15px 0;">
+                    <button class="btn-info" onclick="refreshLogs()" style="margin-bottom: 10px;">🔄 Обновить логи</button>
+                    <button class="btn-info" onclick="downloadLogs()">💾 Скачать логи</button>
+                </div>
+                
+                <h3>События (последние 100)</h3>
+                <div id="log-list" class="log-list"></div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let selectedCharacter = null;
+        
+        // ==================== ФУНКЦИИ ВКЛАДОК ====================
+        
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            
+            document.getElementById(tab).classList.add('active');
+            event.target.classList.add('active');
+        }
+        
+        // ==================== ФУНКЦИИ API ====================
+        
+        function setApiToken() {
+            const token = document.getElementById('api-token').value;
+            
+            if (!token) {
+                alert('⚠️ Введите API токен!');
+                return;
+            }
+            
+            fetch('/api/set-api-token', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({token})
+            })
+            .then(r => r.json())
+            .then(data => {
+                if (data.status === 'ok') {
+                    document.getElementById('char-count').textContent = data.character_count;
+                    document.getElementById('mission-count').textContent = data.mission_count;
+                    
+                    const status = document.getElementById('api-status');
+                    status.classList.remove('warning');
+                    status.classList.add('active');
+                    status.innerHTML = `
+                        <div class="status-text">✅ Токен установлен</div>
+                        <div class="status-info">Персонажи: ${data.character_count} | Миссии: ${data.mission_count}</div>
+                    `;
+                    
+                    loadCharacters();
+                    alert(`✅ Токен сохранён!\n${data.character_count} персонажей\n${data.mission_count} миссий`);
+                } else {
+                    alert(`❌ Ошибка: ${data.message}`);
+                }
+            })
+            .catch(e => alert(`❌ Ошибка подключения: ${e}`));
+        }
+        
+        function loadCharacters() {
+            fetch('/api/characters')
+                .then(r => r.json())
+                .then(chars => {
+                    const list = document.getElementById('char-list');
+                    list.innerHTML = Object.keys(chars).map(name => `
+                        <div class="char-card" onclick="selectCharacter('${name}')">
+                            <div class="char-name">${name}</div>
+                            <div class="char-info">Lvl ${chars[name].level}</div>
+                        </div>
+                    `).join('');
+                });
+        }
+        
+        function selectCharacter(name) {
+            selectedCharacter = name;
+            document.querySelectorAll('.char-card').forEach(c => c.classList.remove('selected'));
+            event.target.closest('.char-card').classList.add('selected');
+        }
+        
+        function updateGoalUI() {
+            const type = document.getElementById('goal-type').value;
+            const extras = document.getElementById('extra-options');
+            
+            if (type === 'farm-shards') {
+                extras.innerHTML = '<label>Рекомендация: Выбранный персонаж будет фармиться из Campaign</label>';
+            } else if (type === 'daily-mission') {
+                extras.innerHTML = '<label>Выполнятся все ежедневные задачи</label>';
+            } else {
+                extras.innerHTML = '';
+            }
+        }
+        
+        function setGoal() {
+            if (!selectedCharacter) {
+                alert('⚠️ Выберите персонажа!');
+                return;
+            }
+            
+            const type = document.getElementById('goal-type').value;
+            const goal = `${type}: ${selectedCharacter}`;
+            
+            fetch('/api/start', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({goal})
+            })
+            .then(r => r.json())
+            .then(data => {
+                if (data.status === 'started') {
+                    alert(`✅ Цель установлена!\n${goal}`);
+                    updateStatus();
+                } else {
+                    alert(`❌ Ошибка: ${data.message}`);
+                }
+            });
+        }
+        
+        function startAuto() {
+            setGoal();
+        }
+        
+        function stopAuto() {
+            fetch('/api/stop', {method: 'POST'})
+                .then(r => r.json())
+                .then(data => {
+                    alert('⏹️ Остановлено');
+                    updateStatus();
+                });
+        }
+        
+        function updateScreenshot() {
+            fetch('/api/screenshot')
+                .then(r => r.json())
+                .then(data => {
+                    document.getElementById('screenshot').src = data.image;
+                })
+                .catch(e => console.log('Screenshot error'));
+        }
+        
+        function updateStatus() {
+            fetch('/api/status')
+                .then(r => r.json())
+                .then(data => {
+                    const status = document.getElementById('auto-status');
+                    if (data.running) {
+                        status.classList.add('active');
+                        status.innerHTML = `
+                            <div class="status-text">🟢 Работает</div>
+                            <div class="status-info">${data.goal}</div>
+                        `;
+                    } else {
+                        status.classList.remove('active');
+                        status.innerHTML = `
+                            <div class="status-text">🔴 Остановлено</div>
+                            <div class="status-info">Нет активной автоматизации</div>
+                        `;
+                    }
+                    
+                    document.getElementById('energy').textContent = data.energy;
+                    document.getElementById('max-energy').textContent = data.max_energy;
+                });
+        }
+        
+        function refreshLogs() {
+            fetch('/api/logs?limit=100')
+                .then(r => r.json())
+                .then(data => {
+                    const logList = document.getElementById('log-list');
+                    logList.innerHTML = data.logs.map(log => `
+                        <div class="log-item ${log.level}">
+                            <strong>${log.timestamp}</strong> [${log.level}] ${log.type}
+                            <br><small>${JSON.stringify(log.data).substring(0, 100)}</small>
+                        </div>
+                    `).reverse().join('');
+                    
+                    const stats = data.stats;
+                    document.getElementById('stat-missions').textContent = stats.missions_completed;
+                    document.getElementById('stat-shards').textContent = stats.shards_earned;
+                    document.getElementById('stat-energy').textContent = stats.energy_used;
+                    document.getElementById('stat-errors').textContent = stats.errors;
+                });
+        }
+        
+        function downloadLogs() {
+            window.location.href = '/api/logs/download';
+        }
+        
+        // ==================== АВТОМАТИЧЕСКОЕ ОБНОВЛЕНИЕ ====================
+        
+        setInterval(updateScreenshot, 2000);
+        setInterval(updateStatus, 1000);
+        setInterval(refreshLogs, 2000);
+        
+        // Initial load
+        updateScreenshot();
+        updateStatus();
+        loadCharacters();
+    </script>
+</body>
+</html>
